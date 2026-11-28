@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0D10" />
+    <title>Nischal Bist — IT Student & Aspiring Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Nischal Bist, an IT Student & Aspiring Full-Stack Developer from Nepal building modern digital experiences and web applications."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nischal Bist — Personal Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="IT Student & Aspiring Full-Stack Developer from Nepal. Exploring full-stack development, modern web technologies, and UI/UX design."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nb_theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-bg-primary text-text-primary antialiased selection:bg-accent-primary/25 selection:text-accent-primary">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

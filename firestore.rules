@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read access for published content
+    match /blogs/{blogId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if request.auth != null && isAdmin();
+    }
+    match /projects/{projectId} {
+      allow read: if true; // all projects are public
+      allow write: if request.auth != null && isAdmin();
+    }
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null && isAdmin();
+    }
+    match /contactMessages/{msgId} {
+      allow read: if request.auth != null && isAdmin();
+      allow create: if true; // anyone can submit a contact form
+    }
+    // Users collection for admin role fallback
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    // Helper function to check admin role
+    function isAdmin() {
+      // First try custom claim
+      return request.auth.token.admin == true ||
+        // Fallback to Firestore document role field
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}
