@@ -1,9 +1,15 @@
-import type { Config } from 'tailwindcss';
-import typography from '@tailwindcss/typography';
 
-const config: Config = {
+/** @type {import('tailwindcss').Config} */
+const typography = require('@tailwindcss/typography');
+
+module.exports = {
   darkMode: 'class',
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+
+  content: [
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
+  ],
+
   theme: {
     extend: {
       fontFamily: {
@@ -34,7 +40,6 @@ const config: Config = {
       },
     },
   },
+
   plugins: [typography],
 };
-
-export default config;
