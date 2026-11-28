@@ -1,3 +1,4 @@
+
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
@@ -108,7 +109,7 @@ export function App() {
       <ThemeProvider>
         <AuthProvider>
           <SiteDataProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
               <ScrollToTop />
               <BootLoader visible={booting} />
               <AnimatedRoutes />
